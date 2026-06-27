@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز سان ستيفانو للعلاج الطبيعي والتغذية العلاجية</title>
+    <!-- Font Awesome لـ الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts خط Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0a9396;      
+            --primary-dark: #005f73; 
+            --secondary: #94d2bd;    
+            --accent: #ee9b00;       
+            --dark: #1d2d44;         
+            --bg-light: #f7fbfa;     
+            --white: #ffffff;
+            --gray: #6c757d;
+            --card-shadow: 0 12px 30px rgba(10, 147, 150, 0.06);
+            --hover-shadow: 0 20px 40px rgba(10, 147, 150, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        /* شريط المعلومات العلوي */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            font-size: 0.85rem;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-info {
+            display: flex;
+            gap: 20px;
+        }
+
+        .top-bar-info span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* الهيدر وقائمة التنقل */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(148, 210, 189, 0.2);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 10px rgba(10, 147, 150, 0.2);
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 5px 0;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-header-book {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-header-book:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* القسم الرئيسي المطور مع الصورة (Hero) */
+        .hero {
+            background: radial-gradient(circle at 80% 20%, rgba(148, 210, 189, 0.2) 0%, rgba(255, 255, 255, 1) 100%);
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+            text-align: right;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(10, 147, 150, 0.08);
+            color: var(--primary-dark);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            border: 1px solid rgba(10, 147, 150, 0.12);
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            color: var(--primary-dark);
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .hero h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            color: #4a5568;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 20px rgba(10, 147, 150, 0.25);
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(10, 147, 150, 0.35);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--white);
+            color: var(--primary-dark);
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid var(--primary);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(148, 210, 189, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* صندوق صورة الدكتور المحسن */
+        .hero-image-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .doctor-img-wrapper {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 8px solid var(--white);
+            box-shadow: var(--hover-shadow);
+            overflow: hidden;
+            background-color: var(--secondary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .doctor-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        /* خلفية زخرفية خلف الصورة */
+        .hero-image-box::before {
+            content: '';
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            z-index: 1;
+            opacity: 0.4;
+            filter: blur(10px);
+        }
+
+        /* الأقسام المشتركة */
+        section {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            font-weight: 900;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            margin-top: 10px;
+            font-size: 1.05rem;
+        }
+
+        /* قسم المميزات (لماذا نحن؟) */
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            background-color: rgba(148, 210, 189, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .feature-card h4 {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* قسم الخدمات */
+        .services {
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-light);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(148, 210, 189, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            background-color: var(--white);
+        }
+
+        .service-icon {
+            font-size: 2.3rem;
+            background-color: var(--white);
+            color: var(--primary);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            transition: 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .service-card h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+
+        /* قسم خطوات العلاج */
+        .steps-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            position: relative;
+        }
+
+        .step-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(10, 147, 150, 0.3);
+        }
+
+        .step-item h4 {
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .step-item p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* قسم المواعيد وجدول الحجز */
+        .booking-section {
+            background-color: var(--white);
+        }
+
+        .booking-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .info-box {
+            background-color: var(--bg-light);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .info-box h3 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .schedule-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .schedule-list li {
+            padding: 15px 0;
+            border-bottom: 1px dashed rgba(10, 147, 150, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .days { font-weight: 700; }
+        .time { color: var(--primary); font-weight: 600; text-align: left; }
+
+        .contact-details {
+            margin-top: 30px;
+        }
+
+        .contact-link-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-link-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* فورم الحجز الذكي */
+        .booking-form-box {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--hover-shadow);
+            border: 1px solid rgba(148, 210, 189, 0.2);
+        }
+
+        .booking-form-box h3 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--primary-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            background-color: var(--bg-light);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: var(--white);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(10, 147, 150, 0.2);
+        }
+
+        .btn-submit:hover {
+            filter: brightness(1.1);
+        }
+
+        /* قسم الأسئلة الشائعة */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .faq-item h4 {
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-item h4 i { color: var(--accent); }
+        .faq-item p { color: var(--gray); font-size: 0.95rem; }
+
+        /* قنوات التواصل الاجتماعي */
+        .social-bar {
+            text-align: center;
+            background-color: rgba(148, 210, 189, 0.1);
+            padding: 40px 20px;
+            border-top: 1px solid rgba(148, 210, 189, 0.2);
+        }
+
+        .social-bar h4 { margin-bottom: 20px; color: var(--primary-dark); }
+        .social-flex { display: flex; justify-content: center; gap: 15px; }
+        
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: 0.3s;
+        }
+        .social-btn.fb { background-color: #3b5998; }
+        .social-btn.tk { background-color: #000000; }
+        .social-btn:hover { transform: translateY(-4px); }
+
+        /* الفوتر */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer-credits {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+        }
+
+        .designers {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .admin-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: 0.3s;
+        }
+        .admin-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* أزرار عائمة للتواصل السريع */
+        .floating-buttons {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .float-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .float-btn.phone { background-color: var(--primary); }
+        .float-btn.whatsapp { background-color: #25D366; }
+        .float-btn:hover { transform: scale(1.1); }
+
+        /* Admin Dashboard Layout */
+        #adminDashboard {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: var(--bg-light);
+        }
+
+        #adminDashboard.show {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .admin-header h2 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+        }
+
+        .btn-logout {
+            background-color: #e63946;
+            color: var(--white);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-logout:hover {
+            background-color: #d62828;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+        }
+
+        .admin-box {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .admin-box h3 {
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+
+        .bookings-table {
+            overflow-x: auto;
+        }
+
+        .bookings-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .bookings-table th {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 12px;
+            text-align: right;
+            font-weight: 700;
+        }
+
+        .bookings-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.95rem;
+        }
+
+        .bookings-table tr:hover {
+            background-color: rgba(10, 147, 150, 0.05);
+        }
+
+        .btn-delete {
+            background-color: #e63946;
+            color: var(--white);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .btn-delete:hover {
+            background-color: #d62828;
+        }
+
+        .no-bookings {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* التجاوب لوحة التحكم */
+        @media (max-width: 992px) {
+            .admin-grid { grid-template-columns: 1fr; }
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .booking-container { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar { flex-direction: column; gap: 8px; text-align: center; }
+            .navbar { flex-direction: column; gap: 15px; }
+            .nav-links { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .hero h2 { font-size: 2.2rem; }
+            .hero h3 { font-size: 1.3rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn-main, .btn-secondary { width: 100%; justify-content: center; }
+            .doctor-img-wrapper { width: 260px; height: 260px; }
+            .hero-image-box::before { width: 280px; height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Website -->
+    <div id="mainWebsite">
+        <!-- شريط معلومات علوي -->
+        <div class="top-bar">
+            <div class="top-bar-info">
+                <span><i class="fa-solid fa-phone"></i> <span id="dynTopPhone">01200757185</span></span>
+                <span><i class="fa-solid fa-location-dot"></i> <span id="dynTopLocation">جرجا - بيت علام</span></span>
+            </div>
+            <div id="dynTopSlogan">مركز سان ستيفانو - رعاية طبية تثق بها</div>
+        </div>
+
+        <!-- الهيدر -->
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-star-of-life"></i></div>
+                    <div class="logo-text">
+                        <h1 id="dynLogoTitle">مركز سان ستيفانو</h1>
+                        <p id="dynLogoSubtitle">للعلاج الطبيعي والتغذية العلاجية</p>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a onclick="scrollToSection('features')">لماذا نحن؟</a></li>
+                    <li><a onclick="scrollToSection('services')">خدماتنا</a></li>
+                    <li><a onclick="scrollToSection('steps')">رحلة العلاج</a></li>
+                    <li><a onclick="scrollToSection('booking')">المواعيد والحجز</a></li>
+                </ul>
+                <button class="btn-header-book" onclick="scrollToSection('booking')">احجز موعداً</button>
+            </nav>
+        </header>
+
+        <!-- القسم الرئيسي الجذاب مع صورة الدكتور (Hero) -->
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge"><i class="fa-solid fa-shield-halved"></i> مركز معتمد ومتكامل</span>
+                    <h2 id="dynDocName">دكتور استيفن انسي لطفي</h2>
+                    <h3 id="dynDocTitle">أخصائي العلاج الطبيعي والتغذية العلاجية</h3>
+                    <p id="dynHeroDesc">نجمع بين الخبرة الطبية الموثوقة وأحدث الأجهزة العالمية لنرافقكم خطوة بخطوة نحو حياة صحية مريحة وخالية تماماً من الألم.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-main" onclick="scrollToSection('booking')"><i class="fa-solid fa-calendar-check"></i> احجز موعدك الآن</button>
+                        <button class="btn-secondary" onclick="scrollToSection('services')">استكشف خدماتنا</button>
+                    </div>
+                </div>
+                <div class="hero-image-box">
+                    <div class="doctor-img-wrapper">
+                        <img id="dynDocImg" src="https://i.ibb.co/S4V6wpsv/2026-06-26-130557.png" alt="دكتور استيفن انسي">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المميزات (لماذا تختارنا؟) -->
+        <section id="features">
+            <div class="section-title">
+                <h2>لماذا تختار مركز سان ستيفانو؟</h2>
+                <p>نقدم أفضل تجربة علاجية لضمان راحة وسلامة جميع المرضى</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-microscope"></i>
+                    <div>
+                        <h4>أحدث الأجهزة العلاجية</h4>
+                        <p>نوفر أحدث التقنيات وأجهزة التخسيس الموضعي وتفتيت الدهون والميزوثيرابي لنتائج سريعة.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-notes-medical"></i>
+                    <div>
+                        <h4>برامج علاجية مخصصة</h4>
+                        <p>كل مريض يحصل على تقييم دقيق وخطة علاجية وتغذوية منفصلة تناسب حالته وعمره تماماً.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-hand-holding-hand"></i>
+                    <div>
+                        <h4>رعاية ومتابعة مستمرة</h4>
+                        <p>طاقم طبي محترف يتابع تطور الحالة حركياً وصحياً في كل جلسة لضمان الوصول للشفاء.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الخدمات الطبية -->
+        <section id="services" class="services">
+            <div class="section-title">
+                <h2>تخصصاتنا وخدماتنا العلاجية</h2>
+                <p>حلول طبية متكاملة للعلاج الطبيعي والتأهيل الحركي والأنظمة الغذائية</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-kit-medical"></i></div>
+                    <h4>تأهيل ما قبل وبعد العمليات الجراحية</h4>
+                    <p>برامج مكثفة لاستعادة الكفاءة الحركية وقوة العضلات بعد العمليات الجراحية.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-bone"></i></div>
+                    <h4>خشونة وتيبس المفاصل والكسور</h4>
+                    <p>علاج متكامل لتخفيف الآلام وتأهيل ما بعد الكسور ونقص مرونة المفاصل.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h4>تأهيل الجلطات والضمور العضلي</h4>
+                    <p>تأهيل دقيق لحالات ما بعد الجلطات وإصابات الجهاز العصبي المختلفة لاستعادة الحركة.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-person-running"></i></div>
+                    <h4>تأهيل إصابات الملاعب</h4>
+                    <p>تحسين الأداء الرياضي وعلاج التمزقات العضلية وإصابات الملاعب بسرعة وأمان.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-child"></i></div>
+                    <h4>تأهيل الأطفال والشلل الدماغي</h4>
+                    <p>تأهيل أطفال التأخر الحركي وحالات الشلل الدماغي الناتج عن نقص الأكسجين وغيره.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-hand-holding-medical"></i></div>
+                    <h4>جلسات الاستشفاء والحجامة</h4>
+                    <p>جلسات استرخاء بدني وتخفيف آلام الظهر والمفاصل بالإبر الصينية والحجامة بأنواعها.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-apple-whole"></i></div>
+                    <h4>متابعة حالات السمنة والنحافة</h4>
+                    <p>أنظمة غذائية صحية ومخصصة لمتابعة دقيقة تساعدك في الوصول للوزن المثالي بصحة.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-weight-scale"></i></div>
+                    <h4>جلسات السمنة الموضعية</h4>
+                    <p>تفتيت ونحت الدهون الموضعية بأحدث الأجهزة المتطورة وجلسات الميزوثيرابي.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم خطوات العلاج (رحلة المريض) -->
+        <section id="steps">
+            <div class="section-title">
+                <h2>خطوات رحلتك العلاجية معنا</h2>
+                <p>كيف نبدأ العمل معك من أول زيارة وحتى تمام الشفاء بإذن الله</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h4>الاستشارة والتشخيص</h4>
+                    <p>فحص دقيق وتقييم شامل للحالة الحركية أو الوضع التغذوي للمريض.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h4>وضع الخطة العلاجية</h4>
+                    <p>تصميم برنامج علاج طبيعي أو نظام غذائي مخصص بالكامل وجدول الجلسات.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h4>بدء الجلسات والتأهيل</h4>
+                    <p>تنفيذ الخطة داخل العيادة بأحدث الأجهزة والتمارين اليدوية تحت إشراف الدكتور.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <h4>التعافي والشفاء</h4>
+                    <p>متابعة دورية للتأكد من استقرار الحالة وعدم عودة الآلام أو زيادة الوزن.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المواعيد وفورم الحجز التفاعلي -->
+        <section id="booking" class="booking-section">
+            <div class="section-title">
+                <h2>المواعيد وحجز الجلسات</h2>
+                <p>سجل بياناتك لحجز موعد وسيتم التواصل معك لتأكيد الساعة</p>
+            </div>
+            <div class="booking-container">
+                <!-- صندوق المواعيد والعناوين -->
+                <div class="info-box">
+                    <h3><i class="fa-regular fa-clock"></i> مواعيد العمل بالمركز</h3>
+                    <ul class="schedule-list">
+                        <li>
+                            <span class="days">السبت - الاثنين - الأربعاء</span>
+                            <div class="time" id="dynSchedule1">من 8:00 ص إلى 1:00 م<br>من 4:00 م إلى 9:00 م</div>
+                        </li>
+                        <li>
+                            <span class="days">الأحد - الثلاثاء - الخميس</span>
+                            <div class="time" id="dynSchedule2">من 3:00 م إلى 9:00 م</div>
+                        </li>
+                        <li>
+                            <span class="days">الجمعة</span>
+                            <span class="time" style="color: #e63946; font-weight: bold; background: rgba(230,57,70,0.1); padding: 4px 12px; border-radius: 8px;">مغلق</span>
+                        </li>
+                    </ul>
+
+                    <div class="contact-details">
+                        <a href="tel:01200757185" class="contact-link-item" id="dynPhoneLink">
+                            <i class="fa-solid fa-phone-volume"></i>
+                            <span>الاتصال المباشر: <span id="dynInfoPhone">01200757185</span></span>
+                        </a>
+                        <div class="contact-link-item">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span id="dynInfoAddress">العنوان: سوهاج - جرجا - بيت علام (بجوار صيدلية الرضوان)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- فورم الحجز التفاعلي -->
+                <div class="booking-form-box">
+                    <h3><i class="fa-solid fa-paper-plane"></i> طلب حجز موعد جديد</h3>
+                    <form id="appointmentForm" onsubmit="handleBooking(event)">
+                        <div class="form-group">
+                            <label for="fullName">الاسم بالكامل *</label>
+                            <input type="text" id="fullName" class="form-control" placeholder="أدخل اسمك الثلاثي أو الرباعي" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNumber">رقم الهاتف المحمول *</label>
+                            <input type="tel" id="phoneNumber" class="form-control" placeholder="01xxxxxxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceType">الخدمة المطلوبة *</label>
+                            <select id="serviceType" class="form-control" required>
+                                <option value="" disabled selected>اختر التخصص المطلوب...</option>
+                                <option value="علاج طبيعي وتأهيل حركي">علاج طبيعي وتأهيل حركي</option>
+                                <option value="تغذية علاجية ومتابعة سمنة/نحافة">تغذية علاجية ومتابعة سمنة/نحافة</option>
+                                <option value="جلسات تفتيت ونحت دهون موضوعية">جلسات تفتيت ونحت دهون موضوعية</option>
+                                <option value="جلسات حجامة وإبر صينية">جلسات حجامة وإبر صينية</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingDate">تاريخ الحجز المفضل *</label>
+                            <input type="date" id="bookingDate" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn-submit">تأكيد طلب الحجز المبدئي</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الأسئلة الشائعة -->
+        <section style="background-color: var(--white);">
+            <div class="section-title">
+                <h2>الأسئلة الشائعة</h2>
+                <p>إجابات سريعة على أهم الاستفسارات التي تهم مرضانا</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h4><i class="fa-solid fa-circle-question"></i> هل يجب الحجز المسبق قبل الزيارة؟</h4>
+                    <p>نعم، يفضل دائماً الحجز مسبقاً عبر الموقع أو الهاتف لضمان تقليل وقت الانتظار وتوفير الرعاية الكاملة والمخصصة لك فور وصولك.</p>
+                </div>
+                <div class="faq-item">
+                    <h4><i class="fa-solid fa-circle-question"></i> كم عدد الجلسات التي أحتاجها للتعافي؟</h4>
+                    <p>يختلف عدد الجلسات تماماً بناءً على التشخيص المبدئي للدكتور، ونوع الإصابة، واستجابة عضلات وجسم المريض للبرنامج الموضوع.</p>
+                </div>
+                <div class="faq-item">
+                    <h4><i class="fa-solid fa-circle-question"></i> هل أجهزة نحت وتفتيت الدهون آمنة؟</h4>
+                    <p>بالتأكيد آمنة تماماً ومصرح بها طبياً، ويتم استخدامها وتحديد شدتها بناءً على طبيعة وتوزيع الدهون الموضعية لكل حالة بشكل منفرد.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قنوات التواصل والشبكات الاجتماعية مع الروابط الجديدة -->
+        <div class="social-bar">
+            <h4>تابعونا على منصات التواصل الاجتماعي لمعرفة آخر النصائح والعروض</h4>
+            <div class="social-flex">
+                <a id="dynFbLink" href="https://www.facebook.com/share/1BhoVCUUyV/" target="_blank" class="social-btn fb"><i class="fa-brands fa-facebook-f"></i></a>
+                <a id="dynTkLink" href="https://www.tiktok.com/@dr.steven.onsy?_r=1&_t=ZS-97VxeFG6yqO" target="_blank" class="social-btn tk"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <!-- الفوتر السفلي للويب سايت -->
+        <footer>
+            <p>© 2026 جميع الحقوق محفوظة لـ مركز سان ستيفانو للعلاج الطبيعي والتغذية العلاجية</p>
+            <p class="footer-credits">تم تصميم وتطوير وهندسة هذا الموقع بكل إبداع وااحترافية بواسطة: <br><span class="designers">Tadres Yasser & Tomas Gamal</span></p>
+            <a onclick="loginAdmin()" class="admin-link">🔐 Admin Panel</a>
+        </footer>
+
+        <!-- الأزرار العائمة السريعة -->
+        <div class="floating-buttons">
+            <a id="dynWpFloat" href="https://wa.me/201200757185" target="_blank" class="float-btn whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a id="dynPhoneFloat" href="tel:01200757185" class="float-btn phone"><i class="fa-solid fa-phone"></i></a>
+        </div>
+    </div>
+
+    <!-- لوحة تحكم المسؤول (Admin Dashboard) المحدثة بالكامل للتعديل -->
+    <div id="adminDashboard">
+        <div class="admin-header">
+            <h2>لوحة تحكم وإدارة محتوى العيادة الكاملة</h2>
+            <button class="btn-logout" onclick="logoutAdmin()">تسجيل الخروج</button>
+        </div>
+
+        <div class="admin-grid">
+            <!-- الجزء الأول: جدول إدارة الحجوزات -->
+            <div class="admin-box">
+                <h3>👥 طلبات الحجوزات الواردة</h3>
+                <div class="bookings-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم المريض</th>
+                                <th>الهاتف</th>
+                                <th>الخدمة</th>
+                                <th>تاريخ الحجز</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsList">
+                            <!-- الحجوزات تظهر هنا ديناميكياً -->
+                        </tbody>
+                    </table>
+                    <div id="emptyState" class="no-bookings" style="display: none;">
+                        لا توجد طلبات حجز مسجلة حالياً.
+                    </div>
+                </div>
+            </div>
+
+            <!-- الجزء الثاني الجديد: فورم تعديل محتوى الموقع وتغيير البيانات -->
+            <div class="admin-box">
+                <h3>⚙️ تعديل محتوى وبيانات الموقع المباشر</h3>
+                <form id="contentEditForm" onsubmit="saveWebsiteContent(event)">
+                    <div class="form-group">
+                        <label>رقم هاتف العيادة الأساسي:</label>
+                        <input type="text" id="editPhone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>عنوان المركز بالتفصيل:</label>
+                        <input type="text" id="editAddress" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>اسم الطبيب الحالي:</label>
+                        <input type="text" id="editDocName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>تخصص أو مسمى الطبيب:</label>
+                        <input type="text" id="editDocTitle" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>النص التعريفي المكتوب في الواجهة (Hero Description):</label>
+                        <textarea id="editHeroDesc" class="form-control" rows="3" style="resize:vertical;" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>مواعيد السبت - الاثنين - الأربعاء:</label>
+                        <input type="text" id="editSched1" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>مواعيد الأحد - الثلاثاء - الخميس:</label>
+                        <input type="text" id="editSched2" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رابط رابط الفيسبوك:</label>
+                        <input type="url" id="editFb" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رابط التيك توك:</label>
+                        <input type="url" id="editTk" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn-submit" style="background: linear-gradient(135deg, #2b9348, #007f5f);">💾 حفظ وتطبيق التحديثات فوراً</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- كود الجافا سكريبت الذكي بالكامل -->
+    <script>
+        // دالة التمرير السلس بين السكشنز المختلفة
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // كائن البيانات الافتراضية للموقع
+        const defaultContent = {
+            phone: "01200757185",
+            address: "سوهاج - جرجا - بيت علام (بجوار صيدلية الرضوان)",
+            addressShort: "جرجا - بيت علام",
+            slogan: "مركز سان ستيفانو - رعاية طبية تثق بها",
+            logoTitle: "مركز سان ستيفانو",
+            logoSubtitle: "للعلاج الطبيعي والتغذية العلاجية",
+            docName: "دكتور استيفن انسي لطفي",
+            docTitle: "أخصائي العلاج الطبيعي والتغذية العلاجية",
+            heroDesc: "نجمع بين الخبرة الطبية الموثوقة وأحدث الأجهزة العالمية لنرافقكم خطوة بخطوة نحو حياة صحية مريحة وخالية تماماً من الألم.",
+            sched1: "من 8:00 ص إلى 1:00 م<br>ومن 4:00 م إلى 9:00 م",
+            sched2: "من 3:00 م إلى 9:00 م",
+            fbLink: "https://www.facebook.com/share/1BhoVCUUyV/",
+            tkLink: "https://www.tiktok.com/@dr.steven.onsy?_r=1&_t=ZS-97VxeFG6yqO"
+        };
+
+        // تحميل المحتوى من التخزين المحلي أو استخدام المحتوى الافتراضي
+        let webContent = JSON.parse(localStorage.getItem('centerWebContent')) || defaultContent;
+        let bookings = JSON.parse(localStorage.getItem('centerBookings')) || [];
+
+        // تطبيق المحتوى على واجهة الموقع عند التحميل
+        function applyWebContent() {
+            document.getElementById('dynTopPhone').innerText = webContent.phone;
+            document.getElementById('dynTopLocation').innerText = webContent.addressShort || "جرجا - بيت علام";
+            document.getElementById('dynTopSlogan').innerText = webContent.slogan;
+            document.getElementById('dynLogoTitle').innerText = webContent.logoTitle;
+            document.getElementById('dynLogoSubtitle').innerText = webContent.logoSubtitle;
+            document.getElementById('dynDocName').innerText = webContent.docName;
+            document.getElementById('dynDocTitle').innerText = webContent.docTitle;
+            document.getElementById('dynHeroDesc').innerText = webContent.heroDesc;
+            document.getElementById('dynSchedule1').innerHTML = webContent.sched1;
+            document.getElementById('dynSchedule2').innerHTML = webContent.sched2;
+            document.getElementById('dynInfoPhone').innerText = webContent.phone;
+            document.getElementById('dynInfoAddress').innerText = "العنوان: " + webContent.address;
+            document.getElementById('dynPhoneLink').href = "tel:" + webContent.phone;
+            document.getElementById('dynPhoneFloat').href = "tel:" + webContent.phone;
+            document.getElementById('dynWpFloat').href = "https://wa.me/2" + webContent.phone;
+            document.getElementById('dynFbLink').href = webContent.fbLink;
+            document.getElementById('dynTkLink').href = webContent.tkLink;
+        }
+
+        // دالة استقبال ومعالجة طلب الحجز الجديد والتوجه مباشرة للواتساب
+        function handleBooking(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            const serviceType = document.getElementById('serviceType').value;
+            const bookingDate = document.getElementById('bookingDate').value;
+
+            if(!fullName || !phoneNumber || !serviceType || !bookingDate) {
+                alert('برجاء ملء كافة الحقول المطلوبة بشكل صحيح.');
+                return;
+            }
+
+            // حفظ الحجز في لوحة التحكم محلياً أولاً ليظهر للدكتور
+            const newBooking = {
+                id: Date.now(),
+                name: fullName,
+                phone: phoneNumber,
+                service: serviceType,
+                date: bookingDate
+            };
+            bookings.push(newBooking);
+            localStorage.setItem('centerBookings', JSON.stringify(bookings));
+
+            // تجهيز نص الرسالة للواتساب بناء على رقم الهاتف الديناميكي
+            const message = `مرحباً مركز سان ستيفانو، أود طلب حجز موعد جديد:\n\n` +
+                            `👤 الاسم: ${fullName}\n` +
+                            `📞 رقم الهاتف: ${phoneNumber}\n` +
+                            `💼 الخدمة: ${serviceType}\n` +
+                            `📅 التاريخ المفضل: ${bookingDate}`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/2${webContent.phone}?text=${encodedMessage}`;
+
+            window.open(whatsappURL, '_blank');
+            document.getElementById('appointmentForm').reset();
+        }
+
+        // دالة تسجيل الدخول للوحة التحكم 
+        function loginAdmin() {
+            const username = prompt('الرجاء إدخال اسم مستخدم المسؤول (Admin Username):');
+            if (username === null) return;
+
+            const password = prompt('الرجاء إدخال كلمة مرور المسؤول (Admin Password):');
+            if (password === null) return;
+
+            if (username === 'admin' && password === '#Steven01202') {
+                document.getElementById('mainWebsite').style.display = 'none';
+                document.getElementById('adminDashboard').classList.add('show');
+                
+                // ملء خانات التعديل بالبيانات الحالية للتحكم بها
+                document.getElementById('editPhone').value = webContent.phone;
+                document.getElementById('editAddress').value = webContent.address;
+                document.getElementById('editDocName').value = webContent.docName;
+                document.getElementById('editDocTitle').value = webContent.docTitle;
+                document.getElementById('editHeroDesc').value = webContent.heroDesc;
+                document.getElementById('editSched1').value = webContent.sched1.replace(/<br>/g, '\n');
+                document.getElementById('editSched2').value = webContent.sched2;
+                document.getElementById('editFb').value = webContent.fbLink;
+                document.getElementById('editTk').value = webContent.tkLink;
+
+                renderBookings();
+            } else {
+                alert('اسم المستخدم أو كلمة المرور غير صحيحة! يرجى المحاولة مرة أخرى.');
+            }
+        }
+
+        // دالة حفظ التغييرات والمحتوى الجديد المكتوب بواسطة المسؤول
+        function saveWebsiteContent(event) {
+            event.preventDefault();
+
+            webContent.phone = document.getElementById('editPhone').value.trim();
+            webContent.address = document.getElementById('editAddress').value.trim();
+            webContent.docName = document.getElementById('editDocName').value.trim();
+            webContent.docTitle = document.getElementById('editDocTitle').value.trim();
+            webContent.heroDesc = document.getElementById('editHeroDesc').value.trim();
+            webContent.sched1 = document.getElementById('editSched1').value.trim().replace(/\n/g, '<br>');
+            webContent.sched2 = document.getElementById('editSched2').value.trim();
+            webContent.fbLink = document.getElementById('editFb').value.trim();
+            webContent.tkLink = document.getElementById('editTk').value.trim();
+
+            // حفظ التعديلات الجديدة في الـ LocalStorage
+            localStorage.setItem('centerWebContent', JSON.stringify(webContent));
+            
+            // تطبيق فوري على الواجهة وإعلام المستخدم
+            applyWebContent();
+            alert('تم حفظ وتحديث محتوى الموقع بنجاح، وسيظهر الشكل الجديد لكافة الزوار الآن!');
+            logoutAdmin();
+        }
+
+        // دالة تسجيل الخروج والعودة للموقع الرئيسي
+        function logoutAdmin() {
+            document.getElementById('adminDashboard').classList.remove('show');
+            document.getElementById('mainWebsite').style.display = 'block';
+        }
+
+        // دالة عرض وتحديث جدول الحجوزات داخل لوحة التحكم
+        function renderBookings() {
+            const tbody = document.getElementById('bookingsList');
+            const emptyState = document.getElementById('emptyState');
+            tbody.innerHTML = '';
+
+            if (bookings.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            bookings.forEach(booking => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${booking.name}</td>
+                    <td><a href="tel:${booking.phone}" style="color: var(--primary); text-decoration: none; font-weight: bold;">${booking.phone}</a></td>
+                    <td>${booking.service}</td>
+                    <td>${booking.date}</td>
+                    <td><button class="btn-delete" onclick="deleteBooking(${booking.id})"><i class="fa-solid fa-trash-can"></i> حذف</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // دالة حذف حجز معين من النظام
+        function deleteBooking(id) {
+            if(confirm('هل أنت متأكد من رغبتك في حذف هذا الحجز نهائياً؟')) {
+                bookings = bookings.filter(b => b.id !== id);
+                localStorage.setItem('centerBookings', JSON.stringify(bookings));
+                renderBookings();
+            }
+        }
+
+        // تشغيل التهيئة الأساسية للموقع فور فتحه
+        applyWebContent();
+    </script>
+</body>
+</html>
